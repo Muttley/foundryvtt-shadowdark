@@ -2,7 +2,10 @@ export default class ActiveEffectSD extends ActiveEffect {
 
 	// v14 override
 	static applyChange(targetDoc, change, options={}) {
-		change.effect.applyRules(targetDoc, change);
+		// token.* changes are applied to the TokenDocument, which has no system data
+		if (targetDoc.documentName === "Actor") {
+			change.effect.applyRules(targetDoc, change);
+		}
 		return super.applyChange(targetDoc, change, options);
 	}
 
