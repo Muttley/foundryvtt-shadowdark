@@ -4,13 +4,16 @@
 - [#1453] Stone Skin using incorrect effect key
 - [#1454] Wolfshape AC override using incorrect effect key
 - [#1455] Shune the Vile not available as a Deity
+- [#1457] Fix token effect changes breaking token data preparation (*brunocalado*)
+
+*Many thanks to **brunocalado** for contributing to this release*
 
 ---
 
 # v4.1.2
 
 ## Bugfixes
-- [#1450] Chat messages not honoring chosen display mode
+- [#1450 Chat messages not honoring chosen display mode
 
 ## Chores
 - [#1447] Merge Italian translation updates from Crowdin
