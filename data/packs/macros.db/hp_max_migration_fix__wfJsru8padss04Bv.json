@@ -1,0 +1,13 @@
+{
+	"_id": "wfJsru8padss04Bv",
+	"_key": "!macros!wfJsru8padss04Bv",
+	"author": "OrO18pHNfvONxgcf",
+	"command": "// DO NOT RUN UNLESS REQUESTED TO BY A MEMBER OF THE SHADOWDARK DEVELOPMENT TEAM\n//\n// This script fixes a rare data migration problem that sometimes occurs when\n// upgrading a world from FoundryVTT v13 to FoundryVTT v14. and should fix all\n// situations where a Player character's HP is not saving correctly since\n// migrating to FoundryVTT v14\n//\n// Author: Prototype\n// Version: 1.0\n// Description: Round-trips every world actor through the compendium\n//              export/import workflow, which re-runs data model cleaning and\n//              migration on the stored source data.\n//\n\nasync function fixActor(actor) {\n\tconst exported = actor.toCompendium(null, {});\n\texported._stats ??= {};\n\texported._stats.exportSource = {\n\t\tworldId: game.world.id,\n\t\tuuid: actor.uuid,\n\t\tcoreVersion: game.version,\n\t\tsystemId: game.system.id,\n\t\tsystemVersion: game.system.version,\n\t};\n\n\tconst imported = await actor.constructor.fromImport(exported);\n\n\t// Treat as a JSON import using the same workflows used when importing from a compendium pack\n\tconst data = actor.collection.fromCompendium(imported);\n\n\t// Preserve certain fields from the destination document\n\tfor (const k of actor.constructor.metadata.preserveOnImport) delete data[k];\n\n\t// Commit the import as an update to this document\n\tawait actor.update(data, {diff: false, recursive: false, noHook: true});\n}\n\n// Appy fix to all world actors\nconst actors = game.actors.contents;\nui.notifications.info(`Applying data fix to ${actors.length} actors...`);\n\nlet processed = 0;\nconst failed = [];\nfor (const actor of actors) {\n\ttry {\n\t\tconsole.log(\"Applying fix to: \", actor.name);\n\t\tawait fixActor(actor);\n\t\tprocessed++;\n\t}\n\tcatch(e) {\n\t\tconsole.error(`Data fix failed for \"${actor.name}\" (${actor.uuid})`, e);\n\t\tfailed.push(actor.name);\n\t}\n}\n\nui.notifications.info(`Data fix complete: ${processed} actors processed`);\nif (failed.length > 0) ui.notifications.warn(`Failed: ${failed.join(\", \")}`);",
+	"flags": {
+	},
+	"folder": "ULCl0MqP7OhQ6cSz",
+	"img": "icons/creatures/invertebrates/beetle-stag-tan-brown.webp",
+	"name": "HP Max Migration Fix",
+	"scope": "global",
+	"type": "script"
+}
