@@ -1,3 +1,17 @@
+# v4.1.3
+
+## Bugfixes
+- [#1453] Stone Skin using incorrect effect key
+- [#1454] Wolfshape AC override using incorrect effect key
+- [#1455] Shune the Vile not available as a Deity
+- [#1456] Unble to edit Player character max HP
+	- This occurs rarely with old FoundryVTT v13 worlds that failed to migrate correctly.  Now included is a new macro called "HP Max Migration Fix" which can be run on demand by the GM to fix problem Actors.
+- [#1457] Fix token effect changes breaking token data preparation (*brunocalado*)
+
+*Many thanks to **brunocalado** for contributing to this release*
+
+---
+
 # v4.1.2
 
 ## Bugfixes
