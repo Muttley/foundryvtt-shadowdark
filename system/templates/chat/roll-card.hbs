@@ -4,7 +4,9 @@
 		<h3 class="sub-heading">
 			{{mainRoll.label}}
 			{{#unless mainRoll.success}}
-				<a data-action="reroll" data-roll-type="main"><i class="fa-solid fa-arrows-rotate reroll-icon"></i></a>
+				<a data-action="reroll" data-roll-type="main">
+					<i class="fa-solid fa-arrows-rotate reroll-icon"></i>
+				</a>
 			{{/unless}}
 		</h3>
 		{{{mainRoll.html}}}
@@ -24,7 +26,9 @@
 	{{#if damageRoll.html}}
 		<h3 class="sub-heading">
 			{{damageRoll.label}}
-			<a data-action="reroll" data-roll-type="damage"><i class="fa-solid fa-arrows-rotate reroll-icon" ></i></a>
+			<a data-action="reroll" data-roll-type="damage">
+				<i class="fa-solid fa-arrows-rotate reroll-icon"></i>
+			</a>
 		</h3>
 		{{{damageRoll.html}}}
 	{{else}}
@@ -33,7 +37,10 @@
 			<div class="dice-roll" data-action="expandRoll" >
 				<div class="dice-result" data-action="rollDamage">
 					<div class="dice-text">
-						<div class="dice-success"><i class="fa-solid fa-dice"></i> Roll</div>
+						<div class="dice-success">
+							<i class="fa-solid fa-dice"></i>
+							{{localize "SHADOWDARK.chatcard.default"}}
+						</div>
 					</div>
 				</div>
 				<div class="dice-tooltip"></div>
@@ -46,13 +53,22 @@
 		<h3 class="sub-heading">{{localize "SHADOWDARK.chat.targets"}}</h3>
 		<div class="target-wrapper">
 			<div class="targets">
-				<a class="target" data-action="focus-target" data-target-uuid="{{target.uuid}}" data-actor-uuid="{{target.actor.uuid}}">
+				<a
+					class="target"
+					data-action="focus-target"
+					data-actor-uuid="{{target.actor.uuid}}"
+					data-target-uuid="{{target.uuid}}"
+				>
 					<img src="{{target.texture.src}}">
 					<span>{{target.name}}</span>
 				</a>
 			</div>
 			{{#if damageRoll.html}}
-				<a class="apply-damage" data-action="apply-damage" data-target="target"></a>
+				<a
+					class="apply-damage"
+					data-action="apply-damage"
+					data-target="target"
+				></a>
 			{{/if}}
 		</div>
 	{{/if}}

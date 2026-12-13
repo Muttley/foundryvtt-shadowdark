@@ -1,6 +1,13 @@
 # v4.1.3
 
 ## Bugfixes
+- [#1460] Not using i18n lookup for Roll Damage button on attack card
+
+---
+
+# v4.1.3
+
+## Bugfixes
 - [#1453] Stone Skin using incorrect effect key
 - [#1454] Wolfshape AC override using incorrect effect key
 - [#1455] Shune the Vile not available as a Deity
