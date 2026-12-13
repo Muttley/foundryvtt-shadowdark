@@ -1,5 +1,8 @@
 # v4.1.3
 
+## Enhancements
+- [#1461] Make Thievery talent active effect situational
+
 ## Bugfixes
 - [#1460] Not using i18n lookup for Roll Damage button on attack card
 
