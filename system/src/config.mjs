@@ -148,6 +148,7 @@ SHADOWDARK.OFFICIAL_SOURCES = {
 	"cursed-scroll-5": "SHADOWDARK.source.cursed-scroll-5",
 	"cursed-scroll-6": "SHADOWDARK.source.cursed-scroll-6",
 	"quickstart": "SHADOWDARK.source.quickstart",
+	"western-reaches": "SHADOWDARK.source.western-reaches",
 };
 
 SHADOWDARK.SPELL_DURATIONS = {
